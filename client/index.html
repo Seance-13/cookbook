@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Cookbook</title>
+    <meta name="description" content="Generate consistently formatted recipes with AI, built-in timers, and auto-scaling ingredients." />
+    <script>
+      // Apply the saved/preferred theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('cookbook-theme');
+          if (!t) {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
